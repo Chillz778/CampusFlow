@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Student | CampusFlow</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="edit-student-container">
+
+        <h1>Edit Student Record</h1>
+
+        <p>
+            Update the academic information for
+            <strong>{{ student.first_name }}</strong>.
+        </p>
+
+        <form method="POST" class="edit-student-form">
+
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.course.label }}
+                {{ form.course(
+                    placeholder="Enter student's course",
+                    class="form-input"
+                ) }}
+
+                {% for error in form.course.errors %}
+                    <small class="form-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.score.label }}
+                {{ form.score(
+                    placeholder="Enter score (0 - 100)",
+                    class="form-input",
+                    step="0.01",
+                    min="0",
+                    max="100"
+                ) }}
+
+                {% for error in form.score.errors %}
+                    <small class="form-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class="save-button") }}
+
+        </form>
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="back-link">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+</body>
+</html>

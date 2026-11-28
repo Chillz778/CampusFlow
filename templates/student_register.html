@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | CampusFlow</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <script src="{{ url_for('static', filename='js/registration.js') }}"
+            defer></script>
+</head>
+
+<body class="registration-page">
+
+    <div class="registration-card">
+
+        <div class="registration-brand">
+            <div class="brand-icon">C</div>
+            <span>CampusFlow</span>
+        </div>
+
+        <div class="registration-heading">
+            <p class="eyebrow">STUDENT PORTAL</p>
+            <h1>Create your account</h1>
+            <p>Register to access your academic records.</p>
+        </div>
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="flash-message {{ category }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('student_register') }}">
+
+            {{ form.hidden_tag() }}
+
+            <div class="registration-group">
+
+                {{ form.first_name.label }}
+
+                {{ form.first_name(
+                    class="registration-input",
+                    id="first_name",
+                    placeholder="Enter your first name"
+                ) }}
+
+                {% for error in form.first_name.errors %}
+                    <small class="registration-error">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+            <div class="registration-group">
+
+                {{ form.matric_no.label }}
+
+                {{ form.matric_no(
+                    class="registration-input",
+                    placeholder="Enter your matric number"
+                ) }}
+
+                {% for error in form.matric_no.errors %}
+                    <small class="registration-error">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+            <div class="registration-group">
+
+                {{ form.password.label }}
+
+                {{ form.password(
+                    class="registration-input",
+                    placeholder="Create a password"
+                ) }}
+
+                {% for error in form.password.errors %}
+                    <small class="registration-error">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+            <div class="registration-group">
+
+                {{ form.confirm_password.label }}
+
+                {{ form.confirm_password(
+                    class="registration-input",
+                    placeholder="Confirm your password"
+                ) }}
+
+                {% for error in form.confirm_password.errors %}
+                    <small class="registration-error">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+            {{ form.submit(class="registration-submit") }}
+
+        </form>
+
+        <div class="registration-footer">
+            Already registered?
+            <!-- <a href="#">Student Login</a> -->
+             <a href="{{ url_for('student_login') }}">Login here</a>
+        </div>
+        
+         <div class="registration-footer">
+                
+                <a href="{{ url_for('home') }}">Back Home</a>
+            </div>
+            
+    </div>
+
+</body>
+</html>

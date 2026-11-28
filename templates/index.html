@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusFlow | Student Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <span>CampusFlow</span>
+        </div>
+
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="nav-links">
+
+            <a href="{{ url_for('home') }}" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#students-section" class="nav-link">
+                <span>♙</span> Students
+            </a>
+
+            <a href="{{ url_for('about') }}" class="nav-link">
+                <span>✦</span> About
+            </a>
+
+            <a href="{{ url_for('student_login') }}" class="nav-link">
+                Student Login
+            </a>
+
+            <a href="{{ url_for('admin_login') }}" class="nav-link">
+                 Admin Login
+            </a>
+
+        </nav>
+
+        
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <h4>Keep learning!</h4>
+                <p>Every day is a new opportunity to grow.</p>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="mini-avatar">A</div>
+                <div>
+                    <strong>Admin</strong>
+                    <small>Admin Access</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Pages</span> / Dashboard
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-dot"></span>
+                <span>System Online</span>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div class="welcome-text">
+                <p class="eyebrow">STUDENT OVERVIEW</p>
+
+                <h1>Good day <span class="wave">👋</span></h1>
+
+                <p>Here's what's happening with your students today.</p>
+            </div>
+
+            <div class="welcome-image">
+                <img src="{{ url_for('static', filename='/images/studentsoncampus.png') }}"
+                     alt="Students studying on campus">
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">♙</div>
+                <p>Total Students</p>
+                <h2>{{ students|length }}</h2>
+                <small>Registered students</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Passed</p>
+                <h2>{{ students|selectattr('score', 'ge', 70)|list|length }}</h2>
+                <small>Score of 70 and above</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">↗</div>
+                <p>Needs Improvement</p>
+        <h2>{{ students|selectattr('score', 'lt', 70)|list|length }}</h2>
+                <small>Below 70</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">★</div>
+                <p>Average Score</p>
+                <h2>{{ (students|sum(attribute='score') / students|length)|round(1) if students else 0 }}%</h2>
+                <small>Across all students</small>
+            </div>
+
+        </section>
+
+
+        <!-- STUDENTS SECTION -->
+        <section class="students-section" id="students-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">STUDENT DIRECTORY</p>
+                    <h2>Your Students</h2>
+                    <p>Manage and view individual student profiles.</p>
+                </div>
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="text" id="studentSearch"
+                           placeholder="Search students...">
+                </div>
+
+            </div>
+
+
+            <div class="student-grid" id="studentGrid">
+
+                {% for student in students %}
+
+                <article class="student-card">
+
+                    <div class="card-top">
+                        <span class="student-tag">STUDENT</span>
+
+                        {% if student.score >= 70 %}
+                            <span class="status passed">● Passed</span>
+                        {% else %}
+                            <span class="status improvement">● Improve</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="student-profile">
+
+                        <img class="student-avatar"
+                             src="https://api.dicebear.com/9.x/initials/svg?seed={{ student.name|urlencode }}&backgroundColor=b6e3f4,c0aede,d1d4f9,ffdfbf"
+                             alt="{{ student.name }} avatar">
+
+                        <div>
+                            <h3>{{ student.name }}</h3>
+                            <p>{{ student.course|title }}</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="score-area">
+
+                        <div class="score-label">
+                            <span>Performance</span>
+                            <strong>{{ student.score }}%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill
+                                {% if student.score >= 70 %}good{% else %}low{% endif %}"
+                                data-score="{{ student.score }}">
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <a class="profile-button"
+                       href="{{ url_for('student_profile', name=student.name) }}">
+
+                        View Profile
+
+                        <span>↗</span>
+
+                    </a>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            <p id="emptyMessage" class="empty-message">
+                No students found. Try a different name.
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>© 2026 CampusFlow · Built with Flask & Python</p>
+            <p>Made for learning <span>♥</span></p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

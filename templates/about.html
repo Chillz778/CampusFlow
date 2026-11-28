@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About CampusFlow</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="about-page">
+
+    <!-- NAVIGATION -->
+
+    <nav class="about-nav">
+
+        <a href="{{ url_for('home') }}" class="about-brand">
+            <span class="about-logo">C</span>
+            CampusFlow
+        </a>
+
+        <div class="about-nav-links">
+            
+            <a href="#features">Features</a>
+            <a href="#faq">FAQs</a>
+        </div>
+
+        <a href="{{ url_for('admin_login') }}" class="nav-dashboard-btn">
+            Admin Dashboard ↗
+        </a>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="about-hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                ✦ SMARTER STUDENT MANAGEMENT
+            </span>
+
+            <h1>
+                Education deserves
+                <span>better technology.</span>
+            </h1>
+
+            <p>
+                Welcome to CampusFlow, a student management platform
+                designed to make academic records, student profiles
+                and performance tracking easier.
+            </p>
+
+            <div class="hero-actions">
+
+
+                <a href="#about-info"
+                   class="hero-primary-btn">
+                    Discover CampusFlow
+                </a>
+
+            </div>
+
+            <div class="hero-trust">
+
+                <span>✓ Student profiles</span>
+                <span>✓ Academic tracking</span>
+                <span>✓ Simple management</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="hero-image-container">
+
+                <img
+                src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=85"
+                alt="University students collaborating">
+
+            </div>
+
+            <div class="floating-card floating-one">
+                <span class="floating-icon">🎓</span>
+                <div>
+                    <strong>Learning</strong>
+                    <small>Made simpler</small>
+                </div>
+            </div>
+
+            <div class="floating-card floating-two">
+                <span class="floating-icon">📊</span>
+                <div>
+                    <strong>Performance</strong>
+                    <small>Track progress</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-info-section" id="about-info">
+
+        <div class="about-info-image">
+
+            <img
+            src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=85"
+            alt="Students learning together">
+
+            <div class="image-caption">
+                <strong>Learning meets innovation.</strong>
+                <p>Building better academic experiences.</p>
+            </div>
+
+        </div>
+
+
+        <div class="about-info-content">
+
+            <span class="section-tag">WHO WE ARE</span>
+
+            <h2>
+                We believe managing academic records
+                should be simple.
+            </h2>
+
+            <p>
+                CampusFlow is a student management project built
+                to demonstrate how technology can simplify
+                academic administration.
+            </p>
+
+            <p>
+                Our platform brings student information,
+                academic performance and individual profiles
+                into one organized environment.
+            </p>
+
+            <div class="about-highlight">
+                <span>✦</span>
+                <p>
+                    Our goal is to make student information
+                    easier to organize, understand and access.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="features-section" id="features">
+
+        <div class="section-heading-about">
+
+            <span class="section-tag">WHAT WE OFFER</span>
+
+            <h2>Everything organized in one place.</h2>
+
+            <p>
+                Explore some of the capabilities of CampusFlow.
+            </p>
+
+        </div>
+
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon purple-feature">♙</div>
+                <h3>Student Management</h3>
+                <p>
+                    Organize student information and access
+                    individual student records.
+                </p>
+                <span class="feature-number">01</span>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-icon green-feature">↗</div>
+                <h3>Performance Tracking</h3>
+                <p>
+                    Monitor academic scores and identify
+                    students who may need additional support.
+                </p>
+                <span class="feature-number">02</span>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-icon orange-feature">▤</div>
+                <h3>Student Profiles</h3>
+                <p>
+                    View individual student information
+                    through dedicated profile pages.
+                </p>
+                <span class="feature-number">03</span>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-icon blue-feature">▦</div>
+                <h3>Dashboard Analytics</h3>
+                <p>
+                    Get a quick overview of student numbers,
+                    performance and academic statistics.
+                </p>
+                <span class="feature-number">04</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+  
+<!-- PORTAL ACCESS SECTION -->
+
+<section class="portal-access" id="portal-access">
+
+    <div class="section-heading">
+        <p class="eyebrow">GET STARTED</p>
+        <h2>Access Your CampusFlow Portal</h2>
+        <p>Choose the portal that applies to you.</p>
+    </div>
+
+    <div class="portal-access-grid">
+
+        <div class="portal-access-card">
+            <h3>Student Portal</h3>
+            <p>Access your academic information and student dashboard.</p>
+
+            <a href="{{ url_for('student_login') }}">
+                Student Login
+            </a>
+
+            <a href="{{ url_for('student_register') }}">
+                Create Student Account
+            </a>
+        </div>
+
+        <div class="portal-access-card">
+            <h3>Administrator Portal</h3>
+            <p>Manage student accounts and academic records.</p>
+
+            <a href="{{ url_for('admin_login') }}">
+                Admin Login
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- FAQ -->
+
+    <section class="faq-section" id="faq">
+
+        <div class="section-heading-about">
+
+            <span class="section-tag">GOT QUESTIONS?</span>
+
+            <h2>Frequently asked questions.</h2>
+
+            <p>Some things you might want to know about CampusFlow.</p>
+
+        </div>
+
+
+        <div class="faq-container">
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+                    What is CampusFlow?
+                    <span>+</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        CampusFlow is a student management project
+                        designed to organize student information,
+                        academic scores and individual profiles.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+                    Can I view individual student profiles?
+                    <span>+</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Yes. The dashboard provides links to
+                        individual student profile pages containing
+                        their course and academic score.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+                    Does CampusFlow track academic performance?
+                    <span>+</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Yes. It displays academic scores and uses
+                        performance indicators to distinguish
+                        students meeting the current score target
+                        from those who need improvement.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+                    Can the platform be expanded?
+                    <span>+</span>
+                </button>
+
+                <div class="faq-answer">
+                    <p>
+                        Yes. Future versions could include a database,
+                        student registration, authentication,
+                        attendance tracking and more.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="about-cta">
+
+        <span>READY TO EXPLORE?</span>
+
+        <h2>Your student dashboard awaits.</h2>
+
+        <p>
+            Explore the dashboard and see how student information
+            is organized.
+        </p>
+
+        <a href="{{ url_for('student_login') }}">
+            Student Logiin →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="about-footer">
+
+        <a href="{{ url_for('home') }}" class="about-brand">
+            <span class="about-logo">C</span>
+            CampusFlow
+        </a>
+
+        <p>Built with Python, Flask, HTML, CSS and JavaScript.</p>
+
+        <a href="{{ url_for('home') }}">Back to Dashboard ↑</a>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/about.js') }}"></script>
+
+</body>
+</html>

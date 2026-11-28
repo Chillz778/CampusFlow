@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login | CampusFlow</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="registration-page">
+
+        <div class="registration-card">
+
+            <div class="registration-brand">
+                CampusFlow
+            </div>
+
+            <div class="registration-heading">
+                <h1>Welcome Back!</h1>
+                <p>Login to access your academic dashboard.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('student_login') }}">
+
+                {{ form.hidden_tag() }}
+
+                <div class="registration-group">
+                    {{ form.matric_no.label }}
+
+                    {{ form.matric_no(
+                        class="registration-input",
+                        placeholder="Enter your matric number"
+                    ) }}
+
+
+
+                    {% for error in form.matric_no.errors %}
+                        <small class="registration-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="registration-group">
+                    {{ form.password.label }}
+
+                    {{ form.password(
+                        class="registration-input",
+                        placeholder="Enter your password"
+                    ) }}
+
+                    {% for error in form.password.errors %}
+                        <small class="registration-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                {{ form.submit(class="registration-submit") }}
+
+            </form>
+
+            <div class="registration-footer">
+                Don't have an account?
+                <a href="{{ url_for('student_register') }}">Register here</a>
+            </div>
+
+            <div class="registration-footer">
+                
+                <a href="{{ url_for('home') }}">Back Home</a>
+            </div>
+            
+
+             <div class="registration-footer">
+                
+                <a href="{{ url_for('admin_login') }}">Admin Login</a>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

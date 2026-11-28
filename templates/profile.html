@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ student.name }} | CampusFlow</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body class="profile-page">
+
+    <main class="profile-container">
+
+        <a class="back-link" href="{{ url_for('home') }}">
+            ← Back to dashboard
+        </a>
+
+
+        <section class="profile-banner">
+
+            <div class="profile-banner-content">
+                <span class="profile-label">STUDENT PROFILE</span>
+                <h1>{{ student.name }}</h1>
+                <p>Welcome to your student overview.</p>
+            </div>
+
+        </section>
+
+
+        <section class="profile-main-card">
+
+            <div class="profile-identity">
+
+                <img class="large-avatar"
+                     src="https://api.dicebear.com/9.x/initials/svg?seed={{ student.name|urlencode }}&backgroundColor=b6e3f4,c0aede,d1d4f9,ffdfbf"
+                     alt="{{ student.name }} avatar">
+
+                <div class="identity-details">
+                    <h2>{{ student.name }}</h2>
+                    <p>{{ student.course|title }} Department</p>
+
+                    {% if student.score >= 70 %}
+                        <span class="status passed">● Good standing</span>
+                    {% else %}
+                        <span class="status improvement">● Needs improvement</span>
+                    {% endif %}
+                </div>
+
+            </div>
+
+
+            <div class="profile-divider"></div>
+
+
+            <div class="profile-details-grid">
+
+                <div class="detail-box">
+                    <span class="detail-icon">🎓</span>
+                    <p>Department / Course</p>
+                    <h3>{{ student.course|title }}</h3>
+                </div>
+
+                <div class="detail-box">
+                    <span class="detail-icon">🏆</span>
+                    <p>Academic Score</p>
+                    <h3>{{ student.score }} / 100</h3>
+                </div>
+
+            </div>
+
+
+            <div class="profile-performance">
+
+                <div class="performance-heading">
+                    <h3>Academic Performance</h3>
+                    <strong>{{ student.score }}%</strong>
+                </div>
+
+                <div class="profile-progress-track">
+                    <div class="profile-progress-fill"
+                         style="width: {{ student.score }}%">
+                    </div>
+                </div>
+
+                <p>
+                    {% if student.score >= 70 %}
+                        Great job! This student is currently meeting the performance target.
+                    {% else %}
+                        This student may benefit from additional support and study time.
+                    {% endif %}
+                </p>
+
+            </div>
+
+
+            <div class="profile-footer">
+
+                <a class="profile-button" href="{{ url_for('home') }}">
+                    Return to Students <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer profile-footer-bottom">
+            <p>© 2026 CampusFlow</p>
+            <p>Learning is a journey.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
